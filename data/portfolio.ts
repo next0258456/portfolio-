@@ -1,3 +1,5 @@
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export type Lang = "vi" | "en";
 
 export type PillarId = "finance" | "model" | "data" | "ai";
@@ -154,7 +156,7 @@ export const PILLARS: PillarData[] = [
     accent: "#34d399",
     accentSoft: "rgba(52, 211, 153, 0.12)",
     accentBorder: "rgba(52, 211, 153, 0.35)",
-    sheetImage: "/pillars/01-finance.svg",
+    sheetImage: `${BASE_PATH}/pillars/01-finance.svg`,
     sheetCode: "01 / FIN",
     title: { vi: "Tài chính", en: "Finance" },
     shortTitle: { vi: "Tài chính", en: "Finance" },
@@ -299,7 +301,7 @@ export const PILLARS: PillarData[] = [
     accent: "#60a5fa",
     accentSoft: "rgba(96, 165, 250, 0.12)",
     accentBorder: "rgba(96, 165, 250, 0.35)",
-    sheetImage: "/pillars/02-model.svg",
+    sheetImage: `${BASE_PATH}/pillars/02-model.svg`,
     sheetCode: "02 / MOD",
     title: { vi: "Mô hình", en: "Model" },
     shortTitle: { vi: "Mô hình", en: "Model" },
@@ -444,7 +446,7 @@ export const PILLARS: PillarData[] = [
     accent: "#62c8d4",
     accentSoft: "rgba(98, 200, 212, 0.12)",
     accentBorder: "rgba(98, 200, 212, 0.35)",
-    sheetImage: "/pillars/03-data.svg",
+    sheetImage: `${BASE_PATH}/pillars/03-data.svg`,
     sheetCode: "03 / DAT",
     title: { vi: "Dữ liệu", en: "Data" },
     shortTitle: { vi: "Dữ liệu", en: "Data" },
@@ -591,7 +593,7 @@ export const PILLARS: PillarData[] = [
     accent: "#c084fc",
     accentSoft: "rgba(192, 132, 252, 0.12)",
     accentBorder: "rgba(192, 132, 252, 0.35)",
-    sheetImage: "/pillars/04-ai.svg",
+    sheetImage: `${BASE_PATH}/pillars/04-ai.svg`,
     sheetCode: "04 / AI",
     title: { vi: "Hệ thống AI", en: "AI Systems" },
     shortTitle: { vi: "AI", en: "AI" },
