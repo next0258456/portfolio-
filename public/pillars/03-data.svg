@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <style><![CDATA[
+      @keyframes pipeFlow {
+        to { stroke-dashoffset: -28; }
+      }
+      @keyframes statusBlink {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+      .dat-flow {
+        stroke-dasharray: 6 6;
+        animation: pipeFlow 1.4s linear infinite;
+      }
+      .dat-flow-slow {
+        stroke-dasharray: 5 5;
+        animation: pipeFlow 2s linear infinite;
+      }
+      .dat-dot {
+        animation: statusBlink 2.2s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dat-flow, .dat-flow-slow, .dat-dot { animation: none; }
+      }
+    ]]></style>
+    <linearGradient id="bg-dat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05161b" />
+      <stop offset="55%" stop-color="#072229" />
+      <stop offset="100%" stop-color="#0a2e38" />
+    </linearGradient>
+    <radialGradient id="glow-dat" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#62c8d4" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#62c8d4" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#62c8d4" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid-dat" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#62c8d4" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#62c8d4" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171" />
+    </marker>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#bg-dat)" />
+  <rect width="600" height="800" fill="url(#grid-dat)" />
+  <rect width="600" height="800" fill="url(#glow-dat)" />
+
+  <!-- Outer technical frame -->
+  <rect x="28" y="28" width="544" height="744" rx="4" fill="none" stroke="#62c8d4" stroke-opacity="0.22" stroke-width="1" />
+  <line x1="28" y1="84" x2="572" y2="84" stroke="#62c8d4" stroke-opacity="0.16" stroke-width="1" />
+  <line x1="28" y1="712" x2="572" y2="712" stroke="#62c8d4" stroke-opacity="0.16" stroke-width="1" />
+
+  <!-- Header -->
+  <text x="50" y="62" fill="#cffafe" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" font-weight="600" letter-spacing="3">03 // DATA</text>
+  <text x="550" y="62" text-anchor="end" fill="#62c8d4" fill-opacity="0.85" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" letter-spacing="2">YGGDRASIL L1–L3</text>
+
+  <!-- ==================== LAYER 1: INGESTION ==================== -->
+  <text x="50" y="112" fill="#62c8d4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1.8">L1 · DUAL-ENGINE INGESTION</text>
+
+  <!-- n8n box -->
+  <rect x="50" y="122" width="234" height="62" rx="6" fill="#041217" stroke="#62c8d4" stroke-opacity="0.4" />
+  <text x="66" y="145" fill="#ecfeff" font-family="'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700">n8n</text>
+  <text x="66" y="167" fill="#a5f3fc" fill-opacity="0.75" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">API · Webhooks · SaaS</text>
+
+  <!-- Airflow 3 + DuckDB box -->
+  <rect x="302" y="122" width="248" height="62" rx="6" fill="#041217" stroke="#62c8d4" stroke-opacity="0.4" />
+  <text x="318" y="145" fill="#ecfeff" font-family="'Inter', system-ui, sans-serif" font-size="15.5" font-weight="700">Airflow 3 + DuckDB</text>
+  <text x="318" y="167" fill="#a5f3fc" fill-opacity="0.75" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">Snapshot Diff / Redpanda CDC</text>
+
+  <!-- Animated Arrows from L1 to L2 -->
+  <line class="dat-flow" x1="167" y1="184" x2="167" y2="220" stroke="#62c8d4" stroke-width="1.6" marker-end="url(#arrow-cyan)" />
+  <line class="dat-flow" x1="360" y1="184" x2="290" y2="220" stroke="#62c8d4" stroke-opacity="0.9" stroke-width="1.6" marker-end="url(#arrow-cyan)" />
+  <line class="dat-flow-slow" x1="452" y1="184" x2="452" y2="256" stroke="#62c8d4" stroke-opacity="0.85" stroke-width="1.5" marker-end="url(#arrow-cyan)" />
+  <text x="460" y="214" fill="#67e8f9" fill-opacity="0.8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">REST Commit</text>
+
+  <!-- ==================== LAYER 2: STORAGE, COMPUTE & CATALOG ==================== -->
+  <text x="50" y="216" fill="#62c8d4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1.8">L2 · STORAGE, COMPUTE &amp; CATALOG</text>
+
+  <!-- Left Column: MinIO / S3 Medallion Data Plane -->
+  <rect x="50" y="226" width="292" height="328" rx="8" fill="#041318" fill-opacity="0.88" stroke="#62c8d4" stroke-opacity="0.35" />
+  <text x="66" y="248" fill="#a5f3fc" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4">MINIO / S3 · APACHE ICEBERG</text>
+
+  <!-- Bronze -->
+  <rect x="66" y="260" width="260" height="44" rx="5" fill="#071d24" stroke="#62c8d4" stroke-opacity="0.28" />
+  <text x="80" y="280" fill="#cffafe" font-family="'Inter', system-ui, sans-serif" font-size="13.5" font-weight="700">BRONZE</text>
+  <text x="152" y="280" fill="#a5f3fc" fill-opacity="0.75" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">Raw Parquet / JSON</text>
+  <text x="80" y="295" fill="#67e8f9" fill-opacity="0.65" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">Landing Zone · Partitioned</text>
+
+  <!-- Gate 1: Polars -->
+  <line class="dat-flow" x1="168" y1="304" x2="168" y2="334" stroke="#62c8d4" stroke-width="1.6" marker-end="url(#arrow-cyan)" />
+  <rect x="178" y="308" width="146" height="22" rx="4" fill="#082a34" stroke="#22d3ee" stroke-opacity="0.45" />
+  <text x="251" y="323" text-anchor="middle" fill="#67e8f9" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">Gate 1 · Polars Clean</text>
+
+  <!-- Silver -->
+  <rect x="66" y="336" width="260" height="44" rx="5" fill="#07222b" stroke="#62c8d4" stroke-opacity="0.38" />
+  <text x="80" y="356" fill="#ecfeff" font-family="'Inter', system-ui, sans-serif" font-size="13.5" font-weight="700">SILVER</text>
+  <text x="148" y="356" fill="#a5f3fc" fill-opacity="0.82" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5">Conformed Iceberg</text>
+  <text x="80" y="371" fill="#67e8f9" fill-opacity="0.7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">Single-Source-of-Truth · Time Travel</text>
+
+  <!-- Gate 2: Valkyrie -->
+  <line class="dat-flow" x1="140" y1="380" x2="140" y2="438" stroke="#34d399" stroke-width="1.7" marker-end="url(#arrow-emerald)" />
+  <rect x="150" y="386" width="176" height="44" rx="5" fill="#082831" stroke="#34d399" stroke-opacity="0.55" />
+  <text x="162" y="405" fill="#ecfdf5" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700">Gate 2 · Valkyrie</text>
+  <text x="162" y="421" fill="#6ee7b7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">YAML Single-Pass SQL</text>
+
+  <!-- Gold OBT -->
+  <rect x="66" y="440" width="152" height="52" rx="5" fill="#062320" stroke="#34d399" stroke-opacity="0.55" />
+  <text x="78" y="462" fill="#ecfdf5" font-family="'Inter', system-ui, sans-serif" font-size="13.5" font-weight="700">GOLD (OBT)</text>
+  <text x="78" y="480" fill="#6ee7b7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">Clean Serving Parquet</text>
+
+  <!-- DLQ / Circuit Breaker -->
+  <line class="dat-flow-slow" x1="252" y1="430" x2="252" y2="444" stroke="#f87171" stroke-width="1.5" marker-end="url(#arrow-red)" />
+  <rect x="228" y="446" width="98" height="46" rx="5" fill="#210d12" stroke="#f87171" stroke-opacity="0.5" />
+  <text x="277" y="466" text-anchor="middle" fill="#fecaca" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700">DLQ</text>
+  <text x="277" y="481" text-anchor="middle" fill="#fca5a5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9">Circuit Breaker</text>
+
+  <text x="66" y="532" fill="#a5f3fc" fill-opacity="0.65" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">Parquet + .metadata.json · Airflow VACUUM</text>
+
+  <!-- Right Column: Metadata Control Plane (Bifrost + Postgres DuckLake) -->
+  <rect x="358" y="226" width="192" height="328" rx="8" fill="#041318" fill-opacity="0.88" stroke="#62c8d4" stroke-opacity="0.35" />
+  <text x="372" y="248" fill="#a5f3fc" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1.2">METADATA PLANE</text>
+
+  <!-- Bifrost Proxy -->
+  <rect x="372" y="262" width="164" height="106" rx="6" fill="#082831" stroke="#62c8d4" stroke-opacity="0.7" stroke-width="1.4" />
+  <circle class="dat-dot" cx="521" cy="278" r="3.5" fill="#6ee7b7" />
+  <text x="384" y="286" fill="#ffffff" font-family="'Inter', system-ui, sans-serif" font-size="15" font-weight="700">Bifrost Proxy</text>
+  <text x="384" y="305" fill="#67e8f9" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">Go + Embedded DuckDB</text>
+  <line x1="384" y1="316" x2="524" y2="316" stroke="#62c8d4" stroke-opacity="0.22" />
+  <text x="384" y="334" fill="#cffafe" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">Iceberg REST Catalog</text>
+  <text x="384" y="352" fill="#6ee7b7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">&lt; 300MB RAM · &lt; 1ms</text>
+
+  <!-- Animated Commit arrow from Silver/Gold Iceberg to Bifrost -->
+  <line class="dat-flow-slow" x1="326" y1="352" x2="368" y2="318" stroke="#62c8d4" stroke-opacity="0.8" stroke-width="1.4" marker-end="url(#arrow-cyan)" />
+
+  <!-- Animated Sync arrow Bifrost -> Postgres DuckLake -->
+  <line class="dat-flow" x1="454" y1="368" x2="454" y2="418" stroke="#62c8d4" stroke-width="1.7" marker-end="url(#arrow-cyan)" />
+  <text x="462" y="397" fill="#a5f3fc" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">DuckLake Sync</text>
+
+  <!-- PostgreSQL DuckLake Catalog -->
+  <rect x="372" y="422" width="164" height="114" rx="6" fill="#061b22" stroke="#62c8d4" stroke-opacity="0.45" />
+  <text x="384" y="446" fill="#ecfeff" font-family="'Inter', system-ui, sans-serif" font-size="14.5" font-weight="700">PostgreSQL</text>
+  <text x="384" y="464" fill="#67e8f9" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">Native DuckLake</text>
+  <text x="384" y="482" fill="#a5f3fc" fill-opacity="0.78" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">ducklake_data_file</text>
+  <text x="384" y="497" fill="#a5f3fc" fill-opacity="0.78" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">ducklake_snapshot</text>
+  <text x="384" y="520" fill="#fbbf24" fill-opacity="0.88" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9">Zero Direct BI JDBC</text>
+
+  <!-- Animated Arrows from L2 (Gold Data + DuckLake Metadata) into L3 -->
+  <line class="dat-flow" x1="142" y1="492" x2="142" y2="594" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrow-emerald)" />
+  <text x="150" y="576" fill="#6ee7b7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">Read Gold Parquet (S3)</text>
+
+  <line class="dat-flow" x1="454" y1="536" x2="454" y2="594" stroke="#62c8d4" stroke-width="1.8" marker-end="url(#arrow-cyan)" />
+  <text x="328" y="576" fill="#67e8f9" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5">Sub-second File Pruning</text>
+
+  <!-- ==================== LAYER 3: SERVING & SECURITY ==================== -->
+  <text x="50" y="588" fill="#62c8d4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1.8">L3 · SERVING &amp; SECURITY (ZERO-JVM)</text>
+
+  <rect x="50" y="598" width="500" height="92" rx="8" fill="#072229" stroke="#62c8d4" stroke-opacity="0.6" stroke-width="1.3" />
+  <circle class="dat-dot" cx="534" cy="615" r="3.5" fill="#62c8d4" />
+  <text x="70" y="626" fill="#ffffff" font-family="'Inter', system-ui, sans-serif" font-size="17.5" font-weight="700">Apache Superset + Embedded DuckDB</text>
+  <text x="70" y="649" fill="#a5f3fc" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">duckdb:///:memory: · ATTACH ducklake (READ_ONLY) · File Pruning</text>
+  <text x="70" y="672" fill="#6ee7b7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">Redis Cache (&lt; 1ms) · Row-Level Security (RLS) · JWT Gateway</text>
+
+  <!-- Footer -->
+  <text x="50" y="746" fill="#cffafe" fill-opacity="0.85" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2">PILLAR 03 · ZERO-JVM LAKEHOUSE</text>
+  <text x="550" y="746" text-anchor="end" fill="#62c8d4" fill-opacity="0.7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">Y7L-v0.1</text>
+</svg>
