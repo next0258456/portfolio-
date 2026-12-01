@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <style><![CDATA[
+      @keyframes flowCurve {
+        0% { stroke-dashoffset: 640; opacity: 0.25; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { stroke-dashoffset: -40; opacity: 0.25; }
+      }
+      @keyframes marchSlow {
+        to { stroke-dashoffset: -44; }
+      }
+      @keyframes pulseHalo {
+        0%, 100% { transform: scale(1); opacity: 0.24; }
+        50% { transform: scale(1.45); opacity: 0.55; }
+      }
+      @keyframes barSweep {
+        0% { transform: translateX(-140px); opacity: 0; }
+        25% { opacity: 0.85; }
+        75% { opacity: 0.85; }
+        100% { transform: translateX(400px); opacity: 0; }
+      }
+      .fin-tracer {
+        stroke-dasharray: 95 545;
+        animation: flowCurve 3.6s linear infinite;
+      }
+      .fin-cap {
+        animation: marchSlow 5s linear infinite;
+      }
+      .fin-bench {
+        animation: marchSlow 7s linear infinite;
+      }
+      .fin-halo {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulseHalo 2.6s ease-in-out infinite;
+      }
+      .fin-sweep {
+        animation: barSweep 3.2s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fin-tracer, .fin-cap, .fin-bench, .fin-halo, .fin-sweep { animation: none; }
+      }
+    ]]></style>
+    <linearGradient id="bg-fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061412" />
+      <stop offset="55%" stop-color="#091d19" />
+      <stop offset="100%" stop-color="#0b241f" />
+    </linearGradient>
+    <radialGradient id="glow-fin" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#34d399" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="curve-fin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.3" />
+      <stop offset="55%" stop-color="#34d399" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="tracer-fin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ecfdf5" stop-opacity="1" />
+      <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="area-fin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sweep-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ecfdf5" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#ecfdf5" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="bar-clip">
+      <rect x="2" y="30" width="388" height="6" rx="3" />
+    </clipPath>
+    <pattern id="grid-fin" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#34d399" stroke-opacity="0.07" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#bg-fin)" />
+  <rect width="600" height="800" fill="url(#grid-fin)" />
+  <rect width="600" height="800" fill="url(#glow-fin)" />
+
+  <!-- Outer technical border -->
+  <rect x="28" y="28" width="544" height="744" rx="4" fill="none" stroke="#34d399" stroke-opacity="0.2" stroke-width="1" />
+  <line x1="28" y1="92" x2="572" y2="92" stroke="#34d399" stroke-opacity="0.16" stroke-width="1" />
+  <line x1="28" y1="692" x2="572" y2="692" stroke="#34d399" stroke-opacity="0.16" stroke-width="1" />
+
+  <!-- Header labels -->
+  <text x="52" y="67" fill="#a7f3d0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" font-weight="600" letter-spacing="3">01 // FINANCE</text>
+  <text x="548" y="67" text-anchor="end" fill="#34d399" fill-opacity="0.75" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" letter-spacing="2">QUANT &amp; FINOPS</text>
+
+  <!-- Central chart panel -->
+  <rect x="52" y="136" width="496" height="310" rx="6" fill="#04100d" fill-opacity="0.7" stroke="#34d399" stroke-opacity="0.22" stroke-width="1" />
+
+  <!-- Horizontal reference levels & Hard Spend Cap line -->
+  <line class="fin-cap" x1="76" y1="196" x2="524" y2="196" stroke="#fbbf24" stroke-opacity="0.6" stroke-width="1.2" stroke-dasharray="6 5" />
+  <text x="80" y="186" fill="#fbbf24" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5">HARD SPEND CAP · 100% ENFORCED</text>
+
+  <line x1="76" y1="276" x2="524" y2="276" stroke="#34d399" stroke-opacity="0.12" stroke-width="1" />
+  <line x1="76" y1="356" x2="524" y2="356" stroke="#34d399" stroke-opacity="0.12" stroke-width="1" />
+
+  <!-- Drawdown contour lines -->
+  <path d="M 76 382 C 140 374, 175 344, 224 352 C 266 359, 304 300, 356 286 C 412 271, 456 226, 524 210 L 524 416 L 76 416 Z" fill="url(#area-fin)" />
+  <path id="fin-main-path" d="M 76 382 C 140 374, 175 344, 224 352 C 266 359, 304 300, 356 286 C 412 271, 456 226, 524 210" fill="none" stroke="url(#curve-fin)" stroke-width="3" stroke-linecap="round" />
+  <!-- Flowing highlight tracer along main curve -->
+  <path class="fin-tracer" d="M 76 382 C 140 374, 175 344, 224 352 C 266 359, 304 300, 356 286 C 412 271, 456 226, 524 210" fill="none" stroke="url(#tracer-fin)" stroke-width="3.6" stroke-linecap="round" />
+
+  <!-- Secondary benchmark / drawdown curve -->
+  <path class="fin-bench" d="M 76 392 C 138 390, 190 372, 240 384 C 292 396, 336 346, 396 334 C 446 324, 486 302, 524 294" fill="none" stroke="#6ee7b7" stroke-opacity="0.48" stroke-width="1.5" stroke-dasharray="4 4" />
+
+  <!-- Moving packet riding the curve -->
+  <circle r="3.6" fill="#ecfdf5" opacity="0.95">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 76 382 C 140 374, 175 344, 224 352 C 266 359, 304 300, 356 286 C 412 271, 456 226, 524 210" />
+  </circle>
+
+  <!-- Key nodes -->
+  <circle cx="224" cy="352" r="4.5" fill="#061412" stroke="#34d399" stroke-width="2" />
+  <circle cx="356" cy="286" r="4.5" fill="#061412" stroke="#34d399" stroke-width="2" />
+  <circle class="fin-halo" cx="524" cy="210" r="12" fill="#34d399" fill-opacity="0.24" />
+  <circle cx="524" cy="210" r="5.5" fill="#a7f3d0" />
+
+  <!-- FinOps Ledger bars -->
+  <g transform="translate(52, 476)">
+    <rect x="0" y="0" width="236" height="92" rx="6" fill="#061915" stroke="#34d399" stroke-opacity="0.2" />
+    <text x="18" y="28" fill="#6ee7b7" fill-opacity="0.7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5">UNIT COST / TURN</text>
+    <text x="18" y="64" fill="#ecfdf5" font-family="'Inter', system-ui, sans-serif" font-size="28" font-weight="700">~9–12đ</text>
+
+    <rect x="260" y="0" width="236" height="92" rx="6" fill="#061915" stroke="#34d399" stroke-opacity="0.2" />
+    <text x="278" y="28" fill="#6ee7b7" fill-opacity="0.7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5">BUDGET GUARDRAIL</text>
+    <text x="278" y="64" fill="#ecfdf5" font-family="'Inter', system-ui, sans-serif" font-size="28" font-weight="700">LiteLLM Cap</text>
+  </g>
+
+  <!-- Signal strip -->
+  <g transform="translate(52, 594)">
+    <text x="0" y="14" fill="#34d399" fill-opacity="0.7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5">COST CENTER AUDIT · BACKTESTING · RISK CONTROL</text>
+    <rect x="0" y="28" width="496" height="10" rx="5" fill="#04100d" stroke="#34d399" stroke-opacity="0.2" />
+    <rect x="2" y="30" width="388" height="6" rx="3" fill="url(#curve-fin)" />
+    <g clip-path="url(#bar-clip)">
+      <rect class="fin-sweep" x="0" y="30" width="110" height="6" fill="url(#sweep-grad)" />
+    </g>
+    <text x="0" y="62" fill="#a7f3d0" fill-opacity="0.72" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">WorldQuant Consultant · HUTECH Finance &amp; Banking</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="52" y="738" fill="#a7f3d0" fill-opacity="0.8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2">PILLAR 01 · CAPITAL &amp; UNIT ECONOMICS</text>
+  <text x="548" y="738" text-anchor="end" fill="#34d399" fill-opacity="0.65" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">FINOPS-v4</text>
+</svg>

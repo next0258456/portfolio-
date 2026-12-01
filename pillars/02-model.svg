@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <style><![CDATA[
+      @keyframes dispatchFlow {
+        to { stroke-dashoffset: -28; }
+      }
+      @keyframes modFlow {
+        0% { stroke-dashoffset: 560; opacity: 0.25; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { stroke-dashoffset: -40; opacity: 0.25; }
+      }
+      @keyframes hexPulse {
+        0%, 100% { fill-opacity: 0.1; stroke-opacity: 0.65; }
+        50% { fill-opacity: 0.24; stroke-opacity: 0.95; }
+      }
+      @keyframes fanBreathe {
+        0%, 100% { fill-opacity: 0.12; }
+        50% { fill-opacity: 0.22; }
+      }
+      .mod-dispatch {
+        animation: dispatchFlow 1.8s linear infinite;
+      }
+      .mod-hex-core {
+        animation: hexPulse 3.2s ease-in-out infinite;
+      }
+      .mod-fan {
+        animation: fanBreathe 3.6s ease-in-out infinite;
+      }
+      .mod-tracer {
+        stroke-dasharray: 85 475;
+        animation: modFlow 3.4s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mod-dispatch, .mod-hex-core, .mod-fan, .mod-tracer { animation: none; }
+      }
+    ]]></style>
+    <linearGradient id="bg-mod" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07101c" />
+      <stop offset="55%" stop-color="#0a192b" />
+      <stop offset="100%" stop-color="#0d2238" />
+    </linearGradient>
+    <radialGradient id="glow-mod" cx="52%" cy="40%" r="52%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.24" />
+      <stop offset="65%" stop-color="#60a5fa" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="tracer-mod" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0" />
+      <stop offset="50%" stop-color="#eff6ff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.2" />
+    </linearGradient>
+    <pattern id="grid-mod" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#60a5fa" stroke-opacity="0.07" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#bg-mod)" />
+  <rect width="600" height="800" fill="url(#grid-mod)" />
+  <rect width="600" height="800" fill="url(#glow-mod)" />
+
+  <!-- Outer technical border -->
+  <rect x="28" y="28" width="544" height="744" rx="4" fill="none" stroke="#60a5fa" stroke-opacity="0.22" stroke-width="1" />
+  <line x1="28" y1="92" x2="572" y2="92" stroke="#60a5fa" stroke-opacity="0.16" stroke-width="1" />
+  <line x1="28" y1="692" x2="572" y2="692" stroke="#60a5fa" stroke-opacity="0.16" stroke-width="1" />
+
+  <!-- Header labels -->
+  <text x="52" y="67" fill="#bfdbfe" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" font-weight="600" letter-spacing="3">02 // MODEL</text>
+  <text x="548" y="67" text-anchor="end" fill="#60a5fa" fill-opacity="0.8" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" letter-spacing="2">TIME-SERIES &amp; SIM</text>
+
+  <!-- Uber H3 Hexagonal Lattice -->
+  <g transform="translate(300, 265)" fill="none" stroke="#60a5fa">
+    <!-- Center hex -->
+    <polygon class="mod-hex-core" points="0,-54 47,-27 47,27 0,54 -47,27 -47,-27" fill="#60a5fa" stroke-width="1.6" />
+    <!-- Ring 1 -->
+    <polygon points="0,-162 47,-135 47,-81 0,-54 -47,-81 -47,-135" stroke-opacity="0.28" stroke-width="1.2" />
+    <polygon points="94,-108 141,-81 141,-27 94,0 47,-27 47,-81" fill="#60a5fa" fill-opacity="0.06" stroke-opacity="0.45" stroke-width="1.2" />
+    <polygon points="94,0 141,27 141,81 94,108 47,81 47,27" stroke-opacity="0.32" stroke-width="1.2" />
+    <polygon points="0,54 47,81 47,135 0,162 -47,135 -47,81" stroke-opacity="0.28" stroke-width="1.2" />
+    <polygon points="-94,0 -47,27 -47,81 -94,108 -141,81 -141,27" fill="#60a5fa" fill-opacity="0.06" stroke-opacity="0.45" stroke-width="1.2" />
+    <polygon points="-94,-108 -47,-81 -47,-27 -94,0 -141,-27 -141,-81" stroke-opacity="0.32" stroke-width="1.2" />
+    <!-- Outer accents -->
+    <polygon points="188,-54 235,-27 235,27 188,54 141,27 141,-27" stroke-opacity="0.16" stroke-width="1" />
+    <polygon points="-188,-54 -141,-27 -141,27 -188,54 -235,27 -235,-27" stroke-opacity="0.16" stroke-width="1" />
+    <!-- Animated dispatch vectors -->
+    <line class="mod-dispatch" x1="0" y1="0" x2="94" y2="-54" stroke="#93c5fd" stroke-width="1.8" stroke-dasharray="4 3" />
+    <line class="mod-dispatch" x1="0" y1="0" x2="-94" y2="54" stroke="#93c5fd" stroke-width="1.8" stroke-dasharray="4 3" />
+    <circle cx="0" cy="0" r="6" fill="#bfdbfe" />
+    <circle cx="94" cy="-54" r="4.5" fill="#60a5fa" />
+    <circle cx="-94" cy="54" r="4.5" fill="#60a5fa" />
+  </g>
+
+  <!-- Time-Series Forecast + Confidence Band + Monte Carlo filaments -->
+  <rect x="52" y="446" width="496" height="170" rx="6" fill="#040b14" fill-opacity="0.75" stroke="#60a5fa" stroke-opacity="0.22" />
+  <text x="72" y="472" fill="#93c5fd" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" letter-spacing="1.5">GRANITE-TTM-R3 FORECAST · MONTE CARLO BAND</text>
+
+  <!-- Confidence fan -->
+  <path class="mod-fan" d="M 270 546 L 524 486 L 524 590 Z" fill="#60a5fa" />
+  <!-- Monte Carlo paths -->
+  <path class="mod-dispatch" d="M 76 574 Q 140 554, 190 562 T 270 546 Q 350 518, 420 532 T 524 504" fill="none" stroke="#93c5fd" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="4 4" />
+  <path class="mod-dispatch" d="M 76 574 Q 140 554, 190 562 T 270 546 Q 350 558, 430 564 T 524 574" fill="none" stroke="#93c5fd" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="4 4" />
+  <path d="M 76 574 Q 140 554, 190 562 T 270 546 Q 360 530, 440 520 T 524 528" fill="none" stroke="#60a5fa" stroke-width="2.6" stroke-linecap="round" />
+  <!-- Flowing highlight tracer -->
+  <path class="mod-tracer" d="M 76 574 Q 140 554, 190 562 T 270 546 Q 360 530, 440 520 T 524 528" fill="none" stroke="url(#tracer-mod)" stroke-width="3.2" stroke-linecap="round" />
+  <circle r="3.2" fill="#eff6ff" opacity="0.95">
+    <animateMotion dur="3.4s" repeatCount="indefinite" path="M 76 574 Q 140 554, 190 562 T 270 546 Q 360 530, 440 520 T 524 528" />
+  </circle>
+
+  <line x1="270" y1="486" x2="270" y2="598" stroke="#bfdbfe" stroke-opacity="0.35" stroke-dasharray="3 3" />
+  <circle cx="270" cy="546" r="5" fill="#bfdbfe" />
+
+  <!-- Metrics line -->
+  <text x="52" y="652" fill="#bfdbfe" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5">15 Vision Archs (Mamba) · 28-Cam 3D · 3,000+ H3 Cells</text>
+
+  <!-- Footer -->
+  <text x="52" y="738" fill="#bfdbfe" fill-opacity="0.85" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" letter-spacing="2">PILLAR 02 · VISION, 3D &amp; SIM</text>
+  <text x="548" y="738" text-anchor="end" fill="#60a5fa" fill-opacity="0.7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12">MOD-v3</text>
+</svg>
