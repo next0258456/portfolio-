@@ -11,6 +11,7 @@ import { PillarZoomView, ZoomOrigin } from "@/components/pillar-zoom-view";
 import { ExperienceSection } from "@/components/experience-section";
 import { ContactFooter } from "@/components/contact-footer";
 import { Lang, PILLARS, PillarId, PROFILE } from "@/data/portfolio";
+import { trackEvent } from "@/lib/analytics";
 
 export function PortfolioClient() {
   const [lang, setLang] = React.useState<Lang>("vi");
@@ -44,6 +45,7 @@ export function PortfolioClient() {
   );
 
   const handleOpenPillarFromNav = React.useCallback((id: PillarId) => {
+    trackEvent("pillar_zoom", { pillar: id, source: "navbar" });
     setZoomOrigin(null);
     setZoomedPillarId(id);
   }, []);
@@ -51,11 +53,25 @@ export function PortfolioClient() {
   const handleSheetClick = React.useCallback(
     (sheet: FolderSheet, _index: number, rect: DOMRect, rotation: number) => {
       if (!sheet.id) return;
+      trackEvent("pillar_zoom", { pillar: sheet.id, source: "folder_card" });
       setZoomOrigin({ rect, rotation });
       setZoomedPillarId(sheet.id as PillarId);
     },
     []
   );
+
+  const handleToggleLang = React.useCallback(() => {
+    setLang((prev) => {
+      const next = prev === "vi" ? "en" : "vi";
+      trackEvent("lang_toggle", { lang: next });
+      return next;
+    });
+  }, []);
+
+  const handleFolderOpenChange = React.useCallback((open: boolean) => {
+    setFolderOpen(open);
+    trackEvent("folder_toggle", { open });
+  }, []);
 
   const handleCloseZoom = React.useCallback(
     (scrollTarget?: "experience" | "contact") => {
@@ -77,7 +93,7 @@ export function PortfolioClient() {
     <div id="top" className="min-h-screen bg-[#090a08] text-[#dff3f6]">
       <Navbar
         lang={lang}
-        onToggleLang={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
+        onToggleLang={handleToggleLang}
         activePillar={zoomedPillarId}
         onOpenPillar={handleOpenPillarFromNav}
       />
@@ -114,7 +130,7 @@ export function PortfolioClient() {
             paper="#f3f7f9"
             background="#090a08"
             height="calc(100svh - 3.5rem)"
-            onOpenChange={setFolderOpen}
+            onOpenChange={handleFolderOpenChange}
             onSheetClick={handleSheetClick}
             activeSheetIndex={folderOpen && activeIndex >= 0 ? activeIndex : null}
             hiddenSheetIndex={
@@ -144,9 +160,10 @@ export function PortfolioClient() {
         pillar={zoomedPillar}
         origin={zoomOrigin}
         lang={lang}
-        onToggleLang={() => setLang((prev) => (prev === "vi" ? "en" : "vi"))}
+        onToggleLang={handleToggleLang}
         onClose={handleCloseZoom}
         onSelectPillar={(id) => {
+          trackEvent("pillar_zoom", { pillar: id, source: "dialog_switch" });
           setZoomOrigin(null);
           setZoomedPillarId(id);
         }}

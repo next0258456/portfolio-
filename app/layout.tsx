@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { GA_ID } from "@/lib/analytics";
 import "./globals.css";
 
 const inter = Inter({
@@ -32,6 +34,20 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-[#090a08] text-[#dff3f6] font-sans selection:bg-[#62c8d4]/30 selection:text-white">
         {children}
+        {GA_ID ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );

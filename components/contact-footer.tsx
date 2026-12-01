@@ -3,11 +3,13 @@
 import * as React from "react";
 import { Check, Copy, Mail, MapPin } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/portfolio";
+import { trackEvent } from "@/lib/analytics";
 
 export function ContactFooter({ lang }: { lang: Lang }) {
   const [copied, setCopied] = React.useState(false);
 
   const handleCopy = async () => {
+    trackEvent("email_copy", { lang });
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
