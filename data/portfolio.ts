@@ -64,6 +64,30 @@ export type ExperienceItem = {
   };
 };
 
+export type AppliedDemoItem = {
+  id: string;
+  code: string;
+  domain: LocalizedText;
+  accent: string;
+  accentSoft: string;
+  accentBorder: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  problem: LocalizedText;
+  howItWorks: {
+    vi: string[];
+    en: string[];
+  };
+  metrics: {
+    value: string;
+    label: LocalizedText;
+  }[];
+  tags: string[];
+  statusNote: LocalizedText;
+  repoUrl?: string;
+  repoLabel?: string;
+};
+
 export const PROFILE = {
   name: "Nguyễn Phạm Công Anh",
   shortName: "CÔNG ANH",
@@ -113,6 +137,7 @@ export const PROFILE = {
 
 export const UI_COPY = {
   nav: {
+    demos: { vi: "Demo thực chiến", en: "Applied Demos" },
     experience: { vi: "Kinh nghiệm", en: "Experience" },
     contact: { vi: "Liên hệ", en: "Contact" },
   },
@@ -190,7 +215,7 @@ export const PILLARS: PillarData[] = [
       {
         value: "HUTECH",
         label: { vi: "Tài chính Ngân hàng", en: "Finance & Banking" },
-        note: { vi: "Cử nhân · Niên khóa 2020", en: "B.S. Degree · Class of 2020" },
+        note: { vi: "Cử nhân · Niên khóa 2020", en: "B.S. Degree · Cohort 2020" },
       },
     ],
     tags: ["AI FinOps", "Model Explainability", "LiteLLM Spend Cap", "Langfuse Audit", "Unit Economics", "Risk Control", "CAPEX/OPEX"],
@@ -230,17 +255,17 @@ export const PILLARS: PillarData[] = [
           en: "Forecasting Model Explainability, Economic Rationale & CAPEX/Risk Optimization",
         },
         description: {
-          vi: "Không chỉ dừng ở chạy Backtest: viết thuyết minh luận giải cơ chế kinh tế, phân rã đóng góp tín hiệu (Signal Attribution) và điều kiện gãy mô hình cho các mô hình dự báo tài chính tại WorldQuant, đồng thời tối ưu bài toán CAPEX mặt bằng & Deadhead cho FUTA.",
-          en: "Going beyond raw backtesting: authoring economic rationale, signal attribution, and failure-mode analyses for quantitative forecasting models at WorldQuant — turning black-box signals into auditable financial decisions alongside EV CAPEX/deadhead optimization.",
+          vi: "Không chỉ dừng ở chạy Backtest: viết thuyết minh luận giải cơ chế kinh tế, phân rã đóng góp tín hiệu (Signal Attribution) và điều kiện gãy mô hình cho các mô hình dự báo tài chính tại WorldQuant, đồng thời xây dựng mô hình CAPEX/OPEX, dòng tiền NCF, IRR (5–10 năm) & tối ưu Deadhead cho đội xe buýt điện và trạm sạc.",
+          en: "Going beyond raw backtesting: authoring economic rationale, signal attribution, and failure-mode analyses for quantitative forecasting models at WorldQuant — paired with CAPEX/OPEX, NCF, IRR (5–10 year), and deadhead optimization modeling for EV bus fleets and charging depots.",
         },
         highlights: {
           vi: [
             "Viết giải trình cơ sở kinh tế (Economic Rationale) & phân tích độ nhạy theo chu kỳ thị trường cho từng mô hình dự báo.",
-            "Backtesting hàng ngàn kịch bản lịch sử kiểm soát drawdown, kết hợp tối ưu chi phí mặt bằng trạm sạc trên 3.000+ ô H3.",
+            "Backtesting hàng ngàn kịch bản kiểm soát drawdown, kết hợp mô hình tài chính đầu tư CAPEX/OPEX, NCF, IRR (5–10 năm) trên 3.000+ ô H3.",
           ],
           en: [
             "Authored economic rationale, driver attribution, and market-regime sensitivity documentation for forecasting models.",
-            "Historical backtesting across thousands of scenarios paired with charging-depot CAPEX optimization across 3,000+ H3 cells.",
+            "Historical backtesting across thousands of scenarios paired with CAPEX/OPEX, NCF, and IRR (5–10 year) investment modeling across 3,000+ H3 cells.",
           ],
         },
         tags: ["WorldQuant", "Model Explainability", "Economic Rationale", "Backtesting", "Uber H3 Cost Map"],
@@ -314,8 +339,8 @@ export const PILLARS: PillarData[] = [
       en: "Discrete-event simulation, Vision Mamba & 3D Epipolar geometry, and predictive time-series",
     },
     thesis: {
-      vi: "Trải rộng 4 mảng mô hình thực chiến: mô phỏng không gian & Monte Carlo (FUTA Uber H3), học sâu thị giác trên ảnh hiển vi siêu dài (SEAZIT AI Vision Mamba benchmark 15 kiến trúc), tái tạo hình học 3D thuần RGB từ 28 camera không cần LiDAR (Epipolar-Matrix), và dự báo chuỗi thời gian / quan hệ đa bảng (Granite-TTM-R3, NVIDIA Kumo, WorldQuant).",
-      en: "Spanning four decision-grade modeling domains: Uber H3 Monte Carlo & Discrete Event Simulation (FUTA), ultra-long microscopy deep learning (SEAZIT AI Vision Mamba across 15 architectures), pure-RGB 28-camera 3D geometry without LiDAR (Epipolar-Matrix), and predictive time-series / relational AI (Granite-TTM-R3, NVIDIA Kumo, WorldQuant).",
+      vi: "Trải rộng 4 mảng mô hình thực chiến: mô phỏng không gian & Monte Carlo (EV Fleet & Uber H3), học sâu thị giác trên ảnh hiển vi siêu dài (SEAZIT AI Vision Mamba benchmark 15 kiến trúc), tái tạo hình học 3D thuần RGB từ 28 camera không cần LiDAR (Epipolar-Matrix), và dự báo chuỗi thời gian / quan hệ đa bảng (Granite-TTM-R3, NVIDIA Kumo, WorldQuant).",
+      en: "Spanning four decision-grade modeling domains: Uber H3 Monte Carlo & Discrete Event Simulation (EV Fleet & Uber H3), ultra-long microscopy deep learning (SEAZIT AI Vision Mamba across 15 architectures), pure-RGB 28-camera 3D geometry without LiDAR (Epipolar-Matrix), and predictive time-series / relational AI (Granite-TTM-R3, NVIDIA Kumo, WorldQuant).",
     },
     topMetric: {
       value: "3,000+",
@@ -335,33 +360,35 @@ export const PILLARS: PillarData[] = [
       {
         value: "3,000+",
         label: { vi: "Ô Uber H3 & Monte Carlo", en: "Uber H3 & Monte Carlo" },
-        note: { vi: "Mô phỏng FUTA Logistics", en: "FUTA Logistics simulation" },
+        note: { vi: "Mô phỏng đội xe & trạm sạc", en: "EV Fleet & Charger Simulation" },
       },
     ],
     tags: ["Vision Mamba", "Epipolar 3D", "Monte Carlo", "Uber H3", "Granite-TTM-R3", "NVIDIA Kumo", "PyTorch"],
     projects: [
       {
         id: "futa-ev-sim",
-        title: "FUTA EV Optimization & Spatial Dashboard",
+        title: "EV Fleet Simulation & Financial Engine (futa_dashboard)",
         subtitle: {
-          vi: "Mô phỏng sự kiện rời rạc & tối ưu điều phối đội xe buýt điện",
-          en: "Discrete Event Simulation & EV bus fleet dispatch optimization",
+          vi: "Mô phỏng sự kiện rời rạc, tối ưu điều phối đội xe buýt điện & mô hình tài chính đầu tư",
+          en: "Discrete-event EV bus fleet simulation, depot optimization & investment financial engine",
         },
         description: {
-          vi: "Hệ thống mô phỏng vận hành cho FUTA Group, quét song song hàng vạn kịch bản tắc đường và cấu hình trạm sạc trên 3.000+ ô lục giác Uber H3 để giảm km chạy rỗng (Deadhead).",
-          en: "Operational simulation engine built for FUTA Group, sweeping tens of thousands of congestion and charger-layout scenarios across 3,000+ Uber H3 hex cells to minimize deadhead distance.",
+          vi: "Hệ thống mô phỏng vận hành & mô hình tài chính đầu tư, quét song song hàng vạn kịch bản tắc đường và cấu hình trạm sạc trên 3.000+ ô lục giác Uber H3 để giảm km chạy rỗng (Deadhead) và tự động tính toán hiệu quả dòng tiền dự án.",
+          en: "Operational simulation & investment financial modeling engine sweeping tens of thousands of traffic congestion and charger-layout scenarios across 3,000+ Uber H3 hex cells to minimize deadhead distance and automate project cashflow projections.",
         },
         highlights: {
           vi: [
             "State Machine + Monte Carlo mô phỏng hàng đợi sạc, SOC pin và khung giờ cao điểm.",
+            "Tự động hóa mô hình tài chính CAPEX/OPEX, dòng tiền ròng (NCF) và IRR (5–10 năm) thay thế nhiều file Excel rời rạc.",
             "Trực quan hóa dữ liệu Parquet lớn trên trình duyệt bằng Finos Perspective & Deck.gl.",
           ],
           en: [
             "State Machine + Monte Carlo modeling charger queues, battery SOC, and peak traffic.",
+            "Automates CAPEX/OPEX, Net Cash Flow (NCF), and IRR (5–10 year) investment projections, replacing fragmented spreadsheets.",
             "In-browser large Parquet analytics powered by Apache Arrow, Finos Perspective, and Deck.gl.",
           ],
         },
-        tags: ["Python", "Monte Carlo", "Uber H3", "Apache Arrow", "Parquet", "Deck.gl"],
+        tags: ["Python", "Monte Carlo", "Uber H3", "CAPEX/OPEX & IRR", "Apache Arrow", "Parquet", "Deck.gl"],
         repoUrl: "https://github.com/next0258456/futa_dashboard",
         repoLabel: "next0258456/futa_dashboard",
       },
@@ -735,33 +762,33 @@ export const PILLARS: PillarData[] = [
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "worldquant",
-    org: "WorldQuant Vietnam",
+    org: "WorldQuant Vietnam (BRAIN)",
     role: {
-      vi: "Consultant — Tối ưu hóa Mô hình (Quantitative Research)",
-      en: "Consultant — Model Optimization (Quantitative Research)",
+      vi: "Quantitative Research Consultant",
+      en: "Quantitative Research Consultant",
     },
     period: { vi: "06/2025 – Hiện tại", en: "06/2025 – Present" },
     badge: { vi: "Tài chính & Mô hình", en: "Finance & Model" },
     summary: {
-      vi: "Thiết kế, thẩm định và vận hành mô hình chuỗi thời gian trên tập dữ liệu tài chính lớn với quy trình Backtesting khắt khe.",
-      en: "Designing, validating, and operating time-series mathematical models on large financial datasets under strict historical backtesting.",
+      vi: "Vượt vòng sát hạch định lượng toàn cầu; tự động hóa pipeline Python chạy và sàng lọc ~5.000 simulations/ngày trên dữ liệu chuỗi thời gian lớn.",
+      en: "Passed competitive global quantitative screening; building automated Python pipelines executing and validating ~5,000 simulations/day on large-scale time-series datasets.",
     },
     bullets: {
       vi: [
-        "Xây dựng & kiểm thử mô hình dự báo biến động dòng tiền và quản trị rủi ro trên Big Data.",
-        "Viết giải thích & luận giải cơ sở kinh tế (Model Explainability & Economic Rationale) cho mô hình dự báo: bóc tách lý do tín hiệu hoạt động, độ nhạy chế độ thị trường và điểm gãy rủi ro.",
-        "Thực hiện Backtesting trên hàng ngàn kịch bản giả lập để kiểm soát sai số — tư duy áp dụng trực tiếp vào Red-Team Eval cho AI Agent.",
+        "Xây dựng quy trình Python tự động chạy & sàng lọc lên tới ~5.000 simulations/ngày trên tập dữ liệu tài chính lớn.",
+        "Viết giải thích & luận giải cơ sở kinh tế (Model Explainability & Economic Rationale): bóc tách lý do tín hiệu hoạt động, độ nhạy chế độ thị trường và điểm gãy rủi ro.",
+        "Kiểm soát chặt chỉ số Out-of-Sample, Turnover và tương quan (Correlation) để chống overfitting — tư duy áp dụng trực tiếp vào Eval & Red-Team cho AI Agent.",
       ],
       en: [
-        "Built and evaluated time-series models on large-scale market data for return forecasting and risk management.",
-        "Authored Model Explainability & Economic Rationale memos explaining why forecasting signals work, market-regime sensitivity, and failure modes.",
-        "Ran rigorous historical backtesting across thousands of simulations — directly informing my AI Agent Red-Team evaluation discipline.",
+        "Built automated Python pipelines executing and screening up to ~5,000 simulations/day on large-scale financial time-series data.",
+        "Authored Model Explainability & Economic Rationale memos explaining why signals work, market-regime sensitivity, and failure modes.",
+        "Enforced strict Out-of-Sample, Turnover, and Correlation controls against overfitting — directly informing my AI Agent Eval & Red-Team discipline.",
       ],
     },
   },
   {
     id: "yggdrasil",
-    org: "Yggdrasil & Client Systems",
+    org: "Yggdrasil & Applied Systems",
     role: {
       vi: "AI & Data Systems Architect (Độc lập)",
       en: "AI & Data Systems Architect (Independent)",
@@ -769,17 +796,17 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: { vi: "2024 – Hiện tại", en: "2024 – Present" },
     badge: { vi: "Dữ liệu & AI", en: "Data & AI" },
     summary: {
-      vi: "Kiến trúc sư trưởng hệ sinh thái Yggdrasil (Bifrost, Valkyrie, Mimir, Heimdall) và triển khai bài toán mô phỏng vận hành cho FUTA Group.",
-      en: "Architect of the open-source Yggdrasil ecosystem (Bifrost, Valkyrie, Mimir, Heimdall) and operational fleet simulation for FUTA Group.",
+      vi: "Thiết kế hệ sinh thái Yggdrasil (Bifrost, Valkyrie, Mimir, Heimdall, DSH Plugins) và động cơ mô phỏng vận hành kết hợp tài chính đầu tư cho đội xe buýt điện & trạm sạc.",
+      en: "Architect of the Yggdrasil ecosystem (Bifrost, Valkyrie, Mimir, Heimdall, DSH Plugins) and an operational simulation & financial engine for EV bus fleets and charging depots.",
     },
     bullets: {
       vi: [
-        "Đóng gói hoàn chỉnh Docker Microservices cho Data Lakehouse Single-Node và AI FinOps (Langfuse v4 + LiteLLM).",
-        "Giải bài toán tối ưu điều phối đội xe buýt điện & mặt bằng trạm sạc trên 3.000+ ô Uber H3 cho FUTA Logistics.",
+        "Đóng gói Docker Microservices cho Data Lakehouse Single-Node, AI FinOps (Langfuse v4 + LiteLLM) và công cụ AI doanh nghiệp (A2UI, MCP HTKK bản nháp, DSH Plugins).",
+        "Xây dựng động cơ mô phỏng điều phối đội xe buýt điện & mặt bằng trạm sạc trên 3.000+ ô Uber H3 tích hợp tính toán CAPEX/OPEX, NCF và IRR (5–10 năm).",
       ],
       en: [
-        "Shipped containerized Single-Node Lakehouse & AI FinOps microservices (Langfuse v4 + LiteLLM Hard Spend Cap).",
-        "Built Discrete Event & Monte Carlo spatial optimization across 3,000+ Uber H3 cells for FUTA EV fleet operations.",
+        "Shipped containerized Single-Node Lakehouse, AI FinOps (Langfuse v4 + LiteLLM Hard Spend Cap), and enterprise AI tools (A2UI, draft-only MCP HTKK, DSH Plugins).",
+        "Built Discrete Event & Monte Carlo dispatch optimization across 3,000+ Uber H3 cells with automated CAPEX/OPEX, NCF, and IRR (5–10 year) modeling.",
       ],
     },
   },
@@ -790,7 +817,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       vi: "Cử nhân Tài chính Ngân hàng (Xếp loại Khá)",
       en: "B.S. in Finance & Banking",
     },
-    period: { vi: "Niên khóa 2020", en: "Class of 2020" },
+    period: { vi: "Niên khóa 2020", en: "Cohort 2020" },
     badge: { vi: "Học vấn", en: "Education" },
     summary: {
       vi: "Nền tảng tài chính định lượng, phân tích đầu tư và quản trị dòng tiền — cầu nối giúp kết hợp ngôn ngữ kinh doanh với kiến trúc hệ thống.",
@@ -804,6 +831,134 @@ export const EXPERIENCES: ExperienceItem[] = [
         "Bridged formal Finance training with production Python/Golang engineering, Data Lakehouses, and AI Agent architectures.",
       ],
     },
+  },
+];
+
+export const APPLIED_DEMOS: AppliedDemoItem[] = [
+  {
+    id: "a2ui-sales-chatbot",
+    code: "DEMO 01",
+    domain: { vi: "Bán hàng & CSKH", en: "Sales & Support" },
+    accent: "#34d399",
+    accentSoft: "rgba(52, 211, 153, 0.12)",
+    accentBorder: "rgba(52, 211, 153, 0.32)",
+    title: {
+      vi: "Trợ lý AI tư vấn & thẻ tương tác (A2UI v1.0 + Skills)",
+      en: "AI Sales Assistant & Interactive Cards (A2UI v1.0 + Skills)",
+    },
+    subtitle: {
+      vi: "Tư vấn sản phẩm, chọn biến thể và thêm giỏ hàng trực tiếp ngay trong khung chat",
+      en: "Guided product consultation, variant selection, and client-side cart inside chat",
+    },
+    problem: {
+      vi: "Chatbot thuần chữ dễ bịa giá, trả lời dài dòng và tốn tiền API khi khách bấm đổi vị hoặc xem lại khuyến mãi.",
+      en: "Plain-text chatbots hallucinate prices, give wordy replies, and waste LLM calls on basic UI clicks.",
+    },
+    howItWorks: {
+      vi: [
+        "Điều phối bằng n8n self-hosted + Langfuse AI Gateway, dùng thẻ tương tác A2UI v1.0 để khách chọn vị, xem dinh dưỡng/thành phần và thêm giỏ hàng phía trình duyệt — không gọi thừa LLM.",
+        "Khóa cứng quy tắc giá bán & khuyến mãi tại máy chủ từ dữ liệu sản phẩm thật, kèm nhận diện ảnh (Vision).",
+        "Kiểm thử tự động Playwright E2E đạt 10/10 kịch bản (tư vấn ngân sách, dị ứng, Vision, 4 ca phòng thủ Red-Team chống thao túng giá & prompt injection).",
+      ],
+      en: [
+        "Orchestrated via self-hosted n8n + Langfuse AI Gateway; A2UI v1.0 cards handle variant picking, nutrition flips, and cart actions client-side without extra LLM calls.",
+        "Server-side pricing & promo rules anchored to real product data, plus multimodal Vision lookup.",
+        "Automated Playwright E2E suite passed 10/10 scenarios (budget advice, allergy checks, image-only input, and 4 Red-Team anti-injection tests).",
+      ],
+    },
+    metrics: [
+      { value: "~9–12đ", label: { vi: "Chi phí / lượt chat", en: "Cost / turn" } },
+      { value: "10 / 10", label: { vi: "Pass Playwright & Red-Team", en: "E2E & Red-Team pass" } },
+    ],
+    tags: ["n8n", "A2UI v1.0", "Skills", "Vision", "Playwright", "Langfuse"],
+    statusNote: {
+      vi: "Private Live Demo — sẵn sàng gửi video ngắn hoặc demo trực tiếp khi trao đổi.",
+      en: "Private Live Demo — short walkthrough video or live demo available on request.",
+    },
+  },
+  {
+    id: "htkk-mcp-draft",
+    code: "DEMO 02",
+    domain: { vi: "Kế toán & Thuế VN", en: "Accounting & Tax (VN)" },
+    accent: "#60a5fa",
+    accentSoft: "rgba(96, 165, 250, 0.12)",
+    accentBorder: "rgba(96, 165, 250, 0.32)",
+    title: {
+      vi: "Agent kê bản nháp tờ khai thuế (MCP HTKK — Draft-only)",
+      en: "Tax Declaration Draft Agent (MCP HTKK — Draft-only)",
+    },
+    subtitle: {
+      vi: "Tự động soạn nháp XML chuẩn HTKK & soát lỗi chỉ tiêu — Kế toán trưởng duyệt cuối",
+      en: "Schema-validated XML draft preparation — Chief Accountant reviews & submits",
+    },
+    problem: {
+      vi: "Nhập tay hàng chục chỉ tiêu lên phần mềm HTKK rất tốn thời gian, dễ lệch số và dễ sai định dạng XML khi đến kỳ nộp thuế.",
+      en: "Manually entering dozens of fields into HTKK is slow, error-prone, and stressful around statutory tax deadlines.",
+    },
+    howItWorks: {
+      vi: [
+        "Kết nối trực tiếp qua MCP server chuyên biệt (không phụ thuộc click screenshot dễ vỡ) để tra cứu danh mục, dựng bản nháp tờ khai XML đúng chuẩn XSD của HTKK.",
+        "Tự động đối chiếu ràng buộc logic giữa các chỉ tiêu và cảnh báo sớm số liệu bất thường trước khi xuất file nháp.",
+        "Thiết kế Human-in-the-Loop bắt buộc: Agent chỉ dừng ở bước bản nháp — Kế toán trưởng kiểm tra lại, bấm duyệt và trực tiếp nộp tờ khai.",
+      ],
+      en: [
+        "Integrates via a structured MCP server (zero fragile screenshot clicking) to look up catalogs and generate HTKK XSD-compliant XML drafts.",
+        "Automatically validates cross-field rules and flags anomalies before producing the draft file.",
+        "Strict Human-in-the-Loop boundary: the Agent stops at draft creation — the Chief Accountant verifies, approves, and submits.",
+      ],
+    },
+    metrics: [
+      { value: "Draft-only", label: { vi: "Không tự ý nộp tờ khai", en: "Never auto-submits" } },
+      { value: "XSD", label: { vi: "Chuẩn kiểm định XML", en: "Schema-validated XML" } },
+    ],
+    tags: ["MCP", "HTKK", "XML / XSD", "Human-in-the-Loop", "Kế toán VN"],
+    statusNote: {
+      vi: "Bản thử nghiệm nội bộ — trình diễn trực tiếp luồng tạo bản nháp & kiểm tra chỉ tiêu khi phỏng vấn.",
+      en: "Internal working prototype — live draft generation & validation walkthrough available on request.",
+    },
+  },
+  {
+    id: "dsh-langfuse-governance",
+    code: "DEMO 03",
+    domain: { vi: "HCNS & Kiểm soát chi phí", en: "HR/Admin & Cost Control" },
+    accent: "#c084fc",
+    accentSoft: "rgba(192, 132, 252, 0.12)",
+    accentBorder: "rgba(192, 132, 252, 0.32)",
+    title: {
+      vi: "Phòng thủ 2 lớp: DSH Plugins & Langfuse Gateway",
+      en: "Two-Layer Safety: DSH Plugins & Langfuse Gateway",
+    },
+    subtitle: {
+      vi: "Xử lý hóa đơn & bảng lương an toàn, có trần chi phí API rõ ràng từng phòng ban",
+      en: "Safe invoice & payroll AI workflows with hard API budget caps per department",
+    },
+    problem: {
+      vi: "Nhân sự tự kéo file lương, CCCD, hóa đơn VAT lên Cloud AI gây nguy cơ lộ dữ liệu mật và phát sinh hóa đơn API không kiểm soát.",
+      en: "Uploading payroll, IDs, and VAT invoices directly to public AI risks data leaks and runaway API bills.",
+    },
+    howItWorks: {
+      vi: [
+        "Lớp 1 — Plugin tại máy trạm (DSH): Local OCR bóc tách hóa đơn/chứng từ hoàn toàn offline (ảnh gốc không rời máy); RAM PII Vault khóa & ẩn danh 2 chiều họ tên, CCCD, STK, bảng lương ngay trên RAM cục bộ — đóng phiên là xóa trắng.",
+        "Lớp 2 — Cổng quản trị tập trung (Langfuse Gateway): Đóng vai trò chốt chặn PII dự phòng cuối cùng (fail-safe) nếu plugin lớp 1 lỡ lỗi hoặc sót.",
+        "Quản trị chi phí & kiểm toán: Áp trần ngân sách cứng (Hard Spend Cap) theo từng phòng ban, xuất bảng kê sử dụng token sạch bóng dữ liệu mật để Kế toán hạch toán.",
+      ],
+      en: [
+        "Layer 1 — Workstation Plugins (DSH): Local OCR extracts invoices completely offline (raw images never leave the PC); RAM PII Vault masks/restores names, IDs, bank accounts, and payroll strictly in local RAM — wiped when the session closes.",
+        "Layer 2 — Central Gateway (Langfuse Gateway): Acts as the final fail-safe PII guardrail in case a Layer 1 plugin fails or misses a token.",
+        "FinOps & Audit: Enforces per-department Hard Spend Caps and exports PII-free token usage ledgers ready for accounting reconciliation.",
+      ],
+    },
+    metrics: [
+      { value: "2 Lớp", label: { vi: "DSH tại máy + Langfuse cuối", en: "Local DSH + Gateway fail-safe" } },
+      { value: "100%", label: { vi: "Trần chi phí (Spend Cap)", en: "Hard Spend Cap enforced" } },
+    ],
+    tags: ["DSH Plugins", "Local OCR", "RAM PII Vault", "Langfuse Gateway", "Hard Spend Cap"],
+    statusNote: {
+      vi: "Đã dựng video giới thiệu & bộ kiến trúc Docker trên GitHub (Yggdrasil).",
+      en: "Launch walkthrough video & Docker architecture available in the Yggdrasil repo.",
+    },
+    repoUrl: "https://github.com/next0258456/Yggdrasil",
+    repoLabel: "next0258456/Yggdrasil",
   },
 ];
 

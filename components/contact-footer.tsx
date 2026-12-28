@@ -39,10 +39,13 @@ export function ContactFooter({ lang }: { lang: Lang }) {
                 <MapPin className="h-3.5 w-3.5 text-[#62c8d4]" />
                 {PROFILE.location[lang]}
               </span>
-              <span className="inline-flex items-center gap-1.5 font-mono">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-1.5 font-mono transition-colors hover:text-white"
+              >
                 <Mail className="h-3.5 w-3.5 text-[#62c8d4]" />
                 {PROFILE.email}
-              </span>
+              </a>
             </div>
           </div>
 

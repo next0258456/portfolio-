@@ -19,7 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Nguyen Pham Cong Anh — Finance · Model · Data · AI",
   description:
-    "Portfolio of Nguyen Pham Cong Anh — AI, Data & Quantitative Systems Engineer. Yggdrasil Data Platform, Bifrost Proxy, Valkyrie, Mimir, Heimdall, and FUTA Spatial Simulation.",
+    "Portfolio of Nguyen Pham Cong Anh — AI, Data & Quantitative Systems Engineer. Yggdrasil Data Platform, Bifrost Proxy, Valkyrie, Mimir, Heimdall, and EV Fleet Spatial Simulation & Financial Modeling.",
 };
 
 export default function RootLayout({

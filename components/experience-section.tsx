@@ -24,7 +24,7 @@ export function ExperienceSection({ lang }: { lang: Lang }) {
           {EXPERIENCES.map((exp) => (
             <article
               key={exp.id}
-              className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6"
+              className="flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6"
             >
               <div>
                 <div className="mb-4 flex items-center justify-between gap-2">

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Globe } from "lucide-react";
 import { Lang, PILLARS, PillarId, PROFILE, UI_COPY } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -58,6 +59,12 @@ export function Navbar({
             );
           })}
           <span className="mx-1 h-3.5 w-px bg-white/10" aria-hidden="true" />
+          <Link
+            href="/demos"
+            className="rounded-full border border-[#62c8d4]/30 bg-[#62c8d4]/10 px-3 py-1.5 font-mono text-[11px] tracking-wider text-[#dff3f6] transition-colors hover:border-[#62c8d4]/60 hover:bg-[#62c8d4]/20 hover:text-white"
+          >
+            {UI_COPY.nav.demos[lang]}
+          </Link>
           <a
             href="#experience"
             className="rounded-full px-3 py-1.5 font-mono text-[11px] tracking-wider text-[#dff3f6]/60 transition-colors hover:bg-white/[0.04] hover:text-[#dff3f6]"
@@ -73,6 +80,12 @@ export function Navbar({
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/demos"
+            className="inline-flex items-center rounded-full border border-[#62c8d4]/35 bg-[#62c8d4]/12 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-[#dff3f6] transition-colors hover:border-[#62c8d4]/65 hover:bg-[#62c8d4]/22 hover:text-white md:hidden"
+          >
+            {lang === "vi" ? "Demo" : "Demos"}
+          </Link>
           <button
             type="button"
             onClick={onToggleLang}

@@ -90,13 +90,13 @@ function layoutFor(W: number, H: number, n: number) {
   const cy = (H - vp - HINT_H) / 2
   const areaH = cy * 2 - vp * 2
   // wide stages fit the open spread and the set-aside clip beside it; on phones the opened cover hangs off the left edge
-  const fh = Math.max(120, Math.round(compact ? Math.min(areaH / 1.14, (W - g * 2) / 1.1 / ASPECT) : Math.min(areaH / 1.3, H * 0.66, (W / 2 - g) / 1.23 / ASPECT)))
+  const fh = Math.max(120, Math.round(compact ? Math.min(areaH / 1.22, (W - g * 2) / 1.1 / ASPECT) : Math.min(areaH / 1.3, H * 0.66, (W / 2 - g) / 1.23 / ASPECT)))
   const fw = Math.round(fh * ASPECT)
   const closed = { x: W / 2 - fw / 2, y: cy - fh / 2 }
   // prints keep one size, in the folder and on the table
   const cols = compact ? 2 : Math.max(1, n)
   const rows = Math.ceil(Math.max(1, n) / cols)
-  const gap = Math.max(12, Math.round(fw * 0.06))
+  const gap = Math.max(compact ? 14 : 12, Math.round(fw * 0.06))
   // a turned print is wider than its box: keep the turned corners inside the gutter too
   const turn = Math.sin(((compact ? 1.5 : 3) * Math.PI) / 180) * (PRINT_RATIO / 2)
   const pw = Math.floor(Math.min((W - g * 2 - gap * (cols - 1)) / (cols + turn * 2), fw * 0.66, compact ? (fh * 1.1 - gap * (rows - 1)) / rows / PRINT_RATIO : fw))
