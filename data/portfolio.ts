@@ -954,11 +954,9 @@ export const APPLIED_DEMOS: AppliedDemoItem[] = [
     ],
     tags: ["DSH Plugins", "Local OCR", "RAM PII Vault", "Langfuse Gateway", "Hard Spend Cap"],
     statusNote: {
-      vi: "Đã dựng video giới thiệu & bộ kiến trúc Docker trên GitHub (Yggdrasil).",
-      en: "Launch walkthrough video & Docker architecture available in the Yggdrasil repo.",
+      vi: "Mã nguồn nội bộ (closed-source) — sẵn sàng gửi video giới thiệu hoặc demo trực tiếp khi trao đổi.",
+      en: "Private/closed-source build — walkthrough video or live demo available on request.",
     },
-    repoUrl: "https://github.com/next0258456/Yggdrasil",
-    repoLabel: "next0258456/Yggdrasil",
   },
 ];
 
