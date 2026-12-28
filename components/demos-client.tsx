@@ -83,8 +83,8 @@ export function DemosClient() {
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#dff3f6]/75 sm:text-base">
             {lang === "vi"
-              ? "Tóm tắt gọn dễ xem trên điện thoại: không thuật ngữ rườm rà, tập trung vào 3 nhu cầu sát sườn nhất của doanh nghiệp Việt — Bán hàng/CSKH, Kế toán – Thuế và Hành chính Nhân sự."
-              : "Built for fast review on mobile: zero jargon, focused on three everyday Vietnamese business needs — Sales/CSKH, Accounting/Tax, and HR/Admin cost safety."}
+              ? "Tổng hợp 3 giải pháp AI & tự động hóa triển khai cho khối Bán hàng/CSKH, Kế toán – Thuế và Hành chính Nhân sự — tập trung vào an toàn dữ liệu, kiểm soát chi phí và vận hành thực tế."
+              : "Three applied AI & automation systems built for Sales/CSKH, Accounting/Tax, and HR/Admin — focused on data safety, cost governance, and day-to-day operations."}
           </p>
         </div>
 
@@ -196,17 +196,17 @@ export function DemosClient() {
         <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#62c8d4]/25 bg-[#62c8d4]/[0.06] p-6 sm:flex-row sm:items-center">
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] text-[#62c8d4] uppercase">
-              {lang === "vi" ? "MỞ RỘNG KỸ THUẬT" : "TECHNICAL DEEP DIVE"}
+              {lang === "vi" ? "HỒ SƠ TỔNG THỂ" : "FULL PORTFOLIO"}
             </p>
             <p className="mt-1 text-sm font-medium text-white sm:text-base">
               {lang === "vi"
-                ? "Dành cho đội ngũ Kỹ thuật: Xem đầy đủ Hồ sơ Kiến trúc 4 trụ cột"
-                : "For Technical Teams: View Full 4-Pillar Systems Dossier"}
+                ? "Khám phá thêm các dự án & kiến trúc hệ thống khác"
+                : "Explore More Systems & Case Studies"}
             </p>
             <p className="mt-0.5 text-xs text-[#dff3f6]/65">
               {lang === "vi"
-                ? "Tài chính định lượng · Mô hình & Mô phỏng · Dữ liệu Lakehouse · Hệ thống AI"
-                : "Quant Finance · Modeling & Simulation · Data Lakehouse · AI Systems"}
+                ? "Tài chính · Mô hình · Dữ liệu · Hệ thống AI"
+                : "Finance · Model · Data · AI"}
             </p>
           </div>
           <Link
@@ -214,7 +214,7 @@ export function DemosClient() {
             className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#62c8d4]/50 bg-[#62c8d4]/15 px-4 py-2.5 font-mono text-xs font-medium text-white transition-colors hover:bg-[#62c8d4]/25"
           >
             <span>
-              {lang === "vi" ? "Xem Hồ sơ 4 trụ cột" : "Open 4-Pillar Dossier"}
+              {lang === "vi" ? "Xem Hồ sơ đầy đủ" : "View Full Portfolio"}
             </span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
