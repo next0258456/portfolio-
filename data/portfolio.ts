@@ -796,16 +796,16 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: { vi: "2024 – Hiện tại", en: "2024 – Present" },
     badge: { vi: "Dữ liệu & AI", en: "Data & AI" },
     summary: {
-      vi: "Thiết kế hệ sinh thái Yggdrasil (Bifrost, Valkyrie, Mimir, Heimdall, DSH Plugins) và động cơ mô phỏng vận hành kết hợp tài chính đầu tư cho đội xe buýt điện & trạm sạc.",
-      en: "Architect of the Yggdrasil ecosystem (Bifrost, Valkyrie, Mimir, Heimdall, DSH Plugins) and an operational simulation & financial engine for EV bus fleets and charging depots.",
+      vi: "Thiết kế hệ sinh thái Yggdrasil (Bifrost, Valkyrie, Mimir, Heimdall, Local OCR & RAM PII Plugins) và động cơ mô phỏng vận hành kết hợp tài chính đầu tư cho đội xe buýt điện & trạm sạc.",
+      en: "Architect of the Yggdrasil ecosystem (Bifrost, Valkyrie, Mimir, Heimdall, Local OCR & RAM PII Plugins) and an operational simulation & financial engine for EV bus fleets and charging depots.",
     },
     bullets: {
       vi: [
-        "Đóng gói Docker Microservices cho Data Lakehouse Single-Node, AI FinOps (Langfuse v4 + LiteLLM) và công cụ AI doanh nghiệp (A2UI, MCP HTKK bản nháp, DSH Plugins).",
+        "Đóng gói Docker Microservices cho Data Lakehouse Single-Node, AI FinOps (Langfuse v4 + LiteLLM) và công cụ AI doanh nghiệp (A2UI, MCP HTKK bản nháp, Local OCR & RAM PII Plugins).",
         "Xây dựng động cơ mô phỏng điều phối đội xe buýt điện & mặt bằng trạm sạc trên 3.000+ ô Uber H3 tích hợp tính toán CAPEX/OPEX, NCF và IRR (5–10 năm).",
       ],
       en: [
-        "Shipped containerized Single-Node Lakehouse, AI FinOps (Langfuse v4 + LiteLLM Hard Spend Cap), and enterprise AI tools (A2UI, draft-only MCP HTKK, DSH Plugins).",
+        "Shipped containerized Single-Node Lakehouse, AI FinOps (Langfuse v4 + LiteLLM Hard Spend Cap), and enterprise AI tools (A2UI, draft-only MCP HTKK, Local OCR & RAM PII Plugins).",
         "Built Discrete Event & Monte Carlo dispatch optimization across 3,000+ Uber H3 cells with automated CAPEX/OPEX, NCF, and IRR (5–10 year) modeling.",
       ],
     },
@@ -843,27 +843,27 @@ export const APPLIED_DEMOS: AppliedDemoItem[] = [
     accentSoft: "rgba(52, 211, 153, 0.12)",
     accentBorder: "rgba(52, 211, 153, 0.32)",
     title: {
-      vi: "Trợ lý AI tư vấn & thẻ tương tác (A2UI v1.0 + Skills)",
+      vi: "Trợ lý AI & thẻ tương tác (A2UI v1.0 + Skills)",
       en: "AI Sales Assistant & Interactive Cards (A2UI v1.0 + Skills)",
     },
     subtitle: {
-      vi: "Tư vấn sản phẩm, chọn biến thể và thêm giỏ hàng trực tiếp ngay trong khung chat",
+      vi: "Tư vấn sản phẩm, chọn biến thể và thêm giỏ hàng ngay trong khung chat",
       en: "Guided product consultation, variant selection, and client-side cart inside chat",
     },
     problem: {
-      vi: "Chatbot thuần chữ dễ bịa giá, trả lời dài dòng và tốn tiền API khi khách bấm đổi vị hoặc xem lại khuyến mãi.",
-      en: "Plain-text chatbots hallucinate prices, give wordy replies, and waste LLM calls on basic UI clicks.",
+      vi: "Chatbot thuần chữ dễ bịa giá, trả lời dài dòng và gọi thừa API khi khách chỉ bấm chọn biến thể.",
+      en: "Plain-text chatbots hallucinate prices and waste LLM calls on simple UI clicks.",
     },
     howItWorks: {
       vi: [
-        "Điều phối bằng n8n self-hosted + Langfuse AI Gateway, dùng thẻ tương tác A2UI v1.0 để khách chọn vị, xem dinh dưỡng/thành phần và thêm giỏ hàng phía trình duyệt — không gọi thừa LLM.",
-        "Khóa cứng quy tắc giá bán & khuyến mãi tại máy chủ từ dữ liệu sản phẩm thật, kèm nhận diện ảnh (Vision).",
-        "Kiểm thử tự động Playwright E2E đạt 10/10 kịch bản (tư vấn ngân sách, dị ứng, Vision, 4 ca phòng thủ Red-Team chống thao túng giá & prompt injection).",
+        "Thẻ tương tác A2UI v1.0 xử lý chọn vị, xem thông tin và thêm giỏ hàng phía trình duyệt — không gọi thừa LLM.",
+        "Khóa cứng quy tắc giá bán & khuyến mãi tại máy chủ từ dữ liệu thật, hỗ trợ nhận diện ảnh (Vision).",
+        "Kiểm thử tự động Playwright E2E đạt 10/10 kịch bản (tư vấn ngân sách, dị ứng, Vision, chống prompt injection).",
       ],
       en: [
-        "Orchestrated via self-hosted n8n + Langfuse AI Gateway; A2UI v1.0 cards handle variant picking, nutrition flips, and cart actions client-side without extra LLM calls.",
-        "Server-side pricing & promo rules anchored to real product data, plus multimodal Vision lookup.",
-        "Automated Playwright E2E suite passed 10/10 scenarios (budget advice, allergy checks, image-only input, and 4 Red-Team anti-injection tests).",
+        "A2UI v1.0 cards handle variant picking, product details, and cart actions client-side without extra LLM calls.",
+        "Server-side pricing & promo rules grounded in real data, plus multimodal Vision lookup.",
+        "Automated Playwright E2E suite passed 10/10 scenarios (budget, allergy, Vision, anti-injection).",
       ],
     },
     metrics: [
@@ -877,82 +877,41 @@ export const APPLIED_DEMOS: AppliedDemoItem[] = [
     },
   },
   {
-    id: "htkk-mcp-draft",
+    id: "enterprise-accounting-hr-harness",
     code: "DEMO 02",
-    domain: { vi: "Kế toán & Thuế VN", en: "Accounting & Tax (VN)" },
-    accent: "#60a5fa",
-    accentSoft: "rgba(96, 165, 250, 0.12)",
-    accentBorder: "rgba(96, 165, 250, 0.32)",
-    title: {
-      vi: "Agent kê bản nháp tờ khai thuế (MCP HTKK — Draft-only)",
-      en: "Tax Declaration Draft Agent (MCP HTKK — Draft-only)",
-    },
-    subtitle: {
-      vi: "Tự động soạn nháp XML chuẩn HTKK & soát lỗi chỉ tiêu — Kế toán trưởng duyệt cuối",
-      en: "Schema-validated XML draft preparation — Chief Accountant reviews & submits",
-    },
-    problem: {
-      vi: "Nhập tay hàng chục chỉ tiêu lên phần mềm HTKK rất tốn thời gian, dễ lệch số và dễ sai định dạng XML khi đến kỳ nộp thuế.",
-      en: "Manually entering dozens of fields into HTKK is slow, error-prone, and stressful around statutory tax deadlines.",
-    },
-    howItWorks: {
-      vi: [
-        "Kết nối trực tiếp qua MCP server chuyên biệt (không phụ thuộc click screenshot dễ vỡ) để tra cứu danh mục, dựng bản nháp tờ khai XML đúng chuẩn XSD của HTKK.",
-        "Tự động đối chiếu ràng buộc logic giữa các chỉ tiêu và cảnh báo sớm số liệu bất thường trước khi xuất file nháp.",
-        "Thiết kế Human-in-the-Loop bắt buộc: Agent chỉ dừng ở bước bản nháp — Kế toán trưởng kiểm tra lại, bấm duyệt và trực tiếp nộp tờ khai.",
-      ],
-      en: [
-        "Integrates via a structured MCP server (zero fragile screenshot clicking) to look up catalogs and generate HTKK XSD-compliant XML drafts.",
-        "Automatically validates cross-field rules and flags anomalies before producing the draft file.",
-        "Strict Human-in-the-Loop boundary: the Agent stops at draft creation — the Chief Accountant verifies, approves, and submits.",
-      ],
-    },
-    metrics: [
-      { value: "Draft-only", label: { vi: "Không tự ý nộp tờ khai", en: "Never auto-submits" } },
-      { value: "XSD", label: { vi: "Chuẩn kiểm định XML", en: "Schema-validated XML" } },
-    ],
-    tags: ["MCP", "HTKK", "XML / XSD", "Human-in-the-Loop", "Kế toán VN"],
-    statusNote: {
-      vi: "Bản thử nghiệm nội bộ — trình diễn trực tiếp luồng tạo bản nháp & kiểm tra chỉ tiêu khi phỏng vấn.",
-      en: "Internal working prototype — live draft generation & validation walkthrough available on request.",
-    },
-  },
-  {
-    id: "dsh-langfuse-governance",
-    code: "DEMO 03",
-    domain: { vi: "HCNS & Kiểm soát chi phí", en: "HR/Admin & Cost Control" },
+    domain: { vi: "Kế toán, Thuế & HCNS", en: "Accounting, Tax & HR" },
     accent: "#c084fc",
     accentSoft: "rgba(192, 132, 252, 0.12)",
     accentBorder: "rgba(192, 132, 252, 0.32)",
     title: {
-      vi: "Phòng thủ 2 lớp: DSH Plugins & Langfuse Gateway",
-      en: "Two-Layer Safety: DSH Plugins & Langfuse Gateway",
+      vi: "Agent Kế toán, Thuế & HCNS (Lõi DeepSeek Harness & Langfuse Gateway)",
+      en: "Accounting, Tax & HR Agent (DeepSeek Harness Core & Langfuse Gateway)",
     },
     subtitle: {
-      vi: "Xử lý hóa đơn & bảng lương an toàn, có trần chi phí API rõ ràng từng phòng ban",
-      en: "Safe invoice & payroll AI workflows with hard API budget caps per department",
+      vi: "Khóa dữ liệu mật tại máy, soạn bản nháp HTKK chuẩn XSD và áp trần chi phí phòng ban",
+      en: "Local PII/OCR protection, XSD-valid HTKK drafts, and department-level API budget caps",
     },
     problem: {
-      vi: "Nhân sự tự kéo file lương, CCCD, hóa đơn VAT lên Cloud AI gây nguy cơ lộ dữ liệu mật và phát sinh hóa đơn API không kiểm soát.",
-      en: "Uploading payroll, IDs, and VAT invoices directly to public AI risks data leaks and runaway API bills.",
+      vi: "Kéo thẳng bảng lương, CCCD, hóa đơn lên Cloud AI dễ lộ dữ liệu mật; nhập tay HTKK tốn công và dễ lệch chỉ tiêu.",
+      en: "Uploading payroll, IDs, and invoices to cloud AI risks leaks; manual HTKK entry is slow and error-prone.",
     },
     howItWorks: {
       vi: [
-        "Lớp 1 — Plugin tại máy trạm (DSH): Local OCR bóc tách hóa đơn/chứng từ hoàn toàn offline (ảnh gốc không rời máy); RAM PII Vault khóa & ẩn danh 2 chiều họ tên, CCCD, STK, bảng lương ngay trên RAM cục bộ — đóng phiên là xóa trắng.",
-        "Lớp 2 — Cổng quản trị tập trung (Langfuse Gateway): Đóng vai trò chốt chặn PII dự phòng cuối cùng (fail-safe) nếu plugin lớp 1 lỡ lỗi hoặc sót.",
-        "Quản trị chi phí & kiểm toán: Áp trần ngân sách cứng (Hard Spend Cap) theo từng phòng ban, xuất bảng kê sử dụng token sạch bóng dữ liệu mật để Kế toán hạch toán.",
+        "Plugin tại máy (lõi DeepSeek Harness): Local OCR đọc hóa đơn offline (ảnh gốc không rời máy); RAM PII Vault ẩn danh 2 chiều bảng lương, CCCD, STK trên RAM và xóa trắng khi đóng phiên.",
+        "Kê khai thuế an toàn (MCP HTKK — Draft-only): Dựng bản nháp tờ khai XML chuẩn XSD và tự soát logic chỉ tiêu — chỉ dừng ở bản nháp để Kế toán trưởng duyệt và nộp.",
+        "Cửa chặn cuối & FinOps (Langfuse Gateway): Chốt chặn PII dự phòng nếu plugin tại máy sót lỗi; áp trần chi phí API (Hard Spend Cap) theo phòng ban và xuất bảng kê sạch dữ liệu mật.",
       ],
       en: [
-        "Layer 1 — Workstation Plugins (DSH): Local OCR extracts invoices completely offline (raw images never leave the PC); RAM PII Vault masks/restores names, IDs, bank accounts, and payroll strictly in local RAM — wiped when the session closes.",
-        "Layer 2 — Central Gateway (Langfuse Gateway): Acts as the final fail-safe PII guardrail in case a Layer 1 plugin fails or misses a token.",
-        "FinOps & Audit: Enforces per-department Hard Spend Caps and exports PII-free token usage ledgers ready for accounting reconciliation.",
+        "Workstation plugins (DeepSeek Harness core): Local OCR reads invoices offline (raw images never leave the PC); RAM PII Vault masks/restores payroll, IDs, and bank accounts in RAM and wipes on session close.",
+        "Safe tax drafting (MCP HTKK — Draft-only): Builds XSD-validated XML drafts and checks cross-field logic — stops strictly at draft for Chief Accountant approval and filing.",
+        "Final guardrail & FinOps (Langfuse Gateway): Fail-safe PII check if a local plugin misses a token; enforces per-department Hard Spend Caps and exports PII-free cost ledgers.",
       ],
     },
     metrics: [
-      { value: "2 Lớp", label: { vi: "DSH tại máy + Langfuse cuối", en: "Local DSH + Gateway fail-safe" } },
-      { value: "100%", label: { vi: "Trần chi phí (Spend Cap)", en: "Hard Spend Cap enforced" } },
+      { value: "2 Lớp", label: { vi: "Tại máy + Gateway cuối", en: "Local + Gateway fail-safe" } },
+      { value: "Draft-only", label: { vi: "Kế toán trưởng duyệt", en: "Chief Accountant approves" } },
     ],
-    tags: ["DSH Plugins", "Local OCR", "RAM PII Vault", "Langfuse Gateway", "Hard Spend Cap"],
+    tags: ["DeepSeek Harness Core", "Local OCR", "RAM PII Vault", "MCP HTKK", "Langfuse Gateway", "Hard Spend Cap"],
     statusNote: {
       vi: "Mã nguồn nội bộ (closed-source) — sẵn sàng gửi video giới thiệu hoặc demo trực tiếp khi trao đổi.",
       en: "Private/closed-source build — walkthrough video or live demo available on request.",

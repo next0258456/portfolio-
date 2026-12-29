@@ -78,13 +78,13 @@ export function DemosClient() {
           </div>
           <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             {lang === "vi"
-              ? "3 bài toán AI & tự động hóa ứng dụng ngay"
-              : "3 Practical AI & Automation Systems"}
+              ? "2 hệ thống AI & tự động hóa ứng dụng ngay"
+              : "2 Practical AI & Automation Systems"}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-[#dff3f6]/75 sm:text-base">
             {lang === "vi"
-              ? "Tổng hợp 3 giải pháp AI & tự động hóa triển khai cho khối Bán hàng/CSKH, Kế toán – Thuế và Hành chính Nhân sự — tập trung vào an toàn dữ liệu, kiểm soát chi phí và vận hành thực tế."
-              : "Three applied AI & automation systems built for Sales/CSKH, Accounting/Tax, and HR/Admin — focused on data safety, cost governance, and day-to-day operations."}
+              ? "Tổng hợp giải pháp AI & tự động hóa cho khối Bán hàng/CSKH và Kế toán, Thuế & HCNS — tập trung vào an toàn dữ liệu, kiểm soát chi phí và vận hành thực tế."
+              : "Applied AI & automation systems built for Sales/CSKH and Accounting, Tax & HR — focused on data safety, cost governance, and day-to-day operations."}
           </p>
         </div>
 
