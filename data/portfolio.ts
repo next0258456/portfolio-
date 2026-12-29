@@ -897,14 +897,14 @@ export const APPLIED_DEMOS: AppliedDemoItem[] = [
     },
     howItWorks: {
       vi: [
-        "Khóa cứng bề mặt tấn công: Tháo bỏ Computer Use và Plugin Marketplace khỏi lõi DeepSeek Harness để chặn thao tác màn hình tự do và cài plugin ngoài luồng.",
+        "Khóa cứng bề mặt tấn công: Tháo bỏ Computer Use, Plugin Marketplace, Browser Automation và thay Shell tự do bằng môi trường thực thi giới hạn quyền (thư mục gốc Read-Only, chỉ ghi bản nháp có duyệt).",
         "Plugin PII Vault 2 chiều tự xây: Ẩn danh & khôi phục dữ liệu mật (họ tên, CCCD, STK, bảng lương) ngay trên RAM máy trạm — đóng phiên xóa trắng.",
         "Plugin Local OCR: Bóc tách hóa đơn, chứng từ hoàn toàn offline tại máy trạm — ảnh gốc không rời máy.",
         "Plugin Langfuse & Remote MCP: Tự đọc kho Skills lưu sẵn trên Langfuse và nạp danh sách Remote MCP kiểm soát tập trung trên server (cùng Langfuse Gateway chặn PII cửa cuối & áp trần chi phí).",
         "Local MCP cho Office & Thuế: Nối trực tiếp Excel, Word, PowerPoint, Power BI và MCP HTKK (Draft-only) soạn bản nháp XML chuẩn XSD để Kế toán trưởng duyệt & nộp.",
       ],
       en: [
-        "Surface hardening: Removed Computer Use and Plugin Marketplace from the DeepSeek Harness core to eliminate unconstrained screen control and untrusted plugins.",
+        "Surface hardening: Removed Computer Use, Plugin Marketplace, and Browser Automation, replacing unrestricted shell access with a constrained runner (Read-Only source folders, approval-gated drafts only).",
         "Custom 2-way RAM PII Vault plugin: Masks and restores sensitive fields (names, IDs, bank accounts, payroll) strictly in local RAM — wiped on session close.",
         "Local OCR plugin: Extracts invoices and documents completely offline on the workstation — raw images never leave the PC.",
         "Langfuse & Remote MCP plugin: Pulls centrally versioned Skills from Langfuse and loads server-approved Remote MCP registries (backed by Langfuse Gateway fail-safe PII checks & spend caps).",
