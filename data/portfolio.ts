@@ -888,8 +888,8 @@ export const APPLIED_DEMOS: AppliedDemoItem[] = [
       en: "Accounting, Tax & HR Agent (DeepSeek Harness Core & Langfuse Gateway)",
     },
     subtitle: {
-      vi: "Khóa dữ liệu mật tại máy, soạn bản nháp HTKK chuẩn XSD và áp trần chi phí phòng ban",
-      en: "Local PII/OCR protection, XSD-valid HTKK drafts, and department-level API budget caps",
+      vi: "Tinh gọn lõi DeepSeek Harness: khóa dữ liệu tại máy, đồng bộ Skills/MCP tập trung và nối Office + HTKK",
+      en: "Hardened DeepSeek Harness core: local PII/OCR, centralized Langfuse Skills/Remote MCP, and local Office + HTKK MCPs",
     },
     problem: {
       vi: "Kéo thẳng bảng lương, CCCD, hóa đơn lên Cloud AI dễ lộ dữ liệu mật; nhập tay HTKK tốn công và dễ lệch chỉ tiêu.",
@@ -897,21 +897,25 @@ export const APPLIED_DEMOS: AppliedDemoItem[] = [
     },
     howItWorks: {
       vi: [
-        "Plugin tại máy (lõi DeepSeek Harness): Local OCR đọc hóa đơn offline (ảnh gốc không rời máy); RAM PII Vault ẩn danh 2 chiều bảng lương, CCCD, STK trên RAM và xóa trắng khi đóng phiên.",
-        "Kê khai thuế an toàn (MCP HTKK — Draft-only): Dựng bản nháp tờ khai XML chuẩn XSD và tự soát logic chỉ tiêu — chỉ dừng ở bản nháp để Kế toán trưởng duyệt và nộp.",
-        "Cửa chặn cuối & FinOps (Langfuse Gateway): Chốt chặn PII dự phòng nếu plugin tại máy sót lỗi; áp trần chi phí API (Hard Spend Cap) theo phòng ban và xuất bảng kê sạch dữ liệu mật.",
+        "Khóa cứng bề mặt tấn công: Tháo bỏ Computer Use và Plugin Marketplace khỏi lõi DeepSeek Harness để chặn thao tác màn hình tự do và cài plugin ngoài luồng.",
+        "Plugin PII Vault 2 chiều tự xây: Ẩn danh & khôi phục dữ liệu mật (họ tên, CCCD, STK, bảng lương) ngay trên RAM máy trạm — đóng phiên xóa trắng.",
+        "Plugin Local OCR: Bóc tách hóa đơn, chứng từ hoàn toàn offline tại máy trạm — ảnh gốc không rời máy.",
+        "Plugin Langfuse & Remote MCP: Tự đọc kho Skills lưu sẵn trên Langfuse và nạp danh sách Remote MCP kiểm soát tập trung trên server (cùng Langfuse Gateway chặn PII cửa cuối & áp trần chi phí).",
+        "Local MCP cho Office & Thuế: Nối trực tiếp Excel, Word, PowerPoint, Power BI và MCP HTKK (Draft-only) soạn bản nháp XML chuẩn XSD để Kế toán trưởng duyệt & nộp.",
       ],
       en: [
-        "Workstation plugins (DeepSeek Harness core): Local OCR reads invoices offline (raw images never leave the PC); RAM PII Vault masks/restores payroll, IDs, and bank accounts in RAM and wipes on session close.",
-        "Safe tax drafting (MCP HTKK — Draft-only): Builds XSD-validated XML drafts and checks cross-field logic — stops strictly at draft for Chief Accountant approval and filing.",
-        "Final guardrail & FinOps (Langfuse Gateway): Fail-safe PII check if a local plugin misses a token; enforces per-department Hard Spend Caps and exports PII-free cost ledgers.",
+        "Surface hardening: Removed Computer Use and Plugin Marketplace from the DeepSeek Harness core to eliminate unconstrained screen control and untrusted plugins.",
+        "Custom 2-way RAM PII Vault plugin: Masks and restores sensitive fields (names, IDs, bank accounts, payroll) strictly in local RAM — wiped on session close.",
+        "Local OCR plugin: Extracts invoices and documents completely offline on the workstation — raw images never leave the PC.",
+        "Langfuse & Remote MCP plugin: Pulls centrally versioned Skills from Langfuse and loads server-approved Remote MCP registries (backed by Langfuse Gateway fail-safe PII checks & spend caps).",
+        "Local Office & Tax MCPs: Connects directly to Excel, Word, PowerPoint, Power BI, and draft-only MCP HTKK (XSD-valid XML drafts for Chief Accountant approval).",
       ],
     },
     metrics: [
       { value: "2 Lớp", label: { vi: "Tại máy + Gateway cuối", en: "Local + Gateway fail-safe" } },
       { value: "Draft-only", label: { vi: "Kế toán trưởng duyệt", en: "Chief Accountant approves" } },
     ],
-    tags: ["DeepSeek Harness Core", "Local OCR", "RAM PII Vault", "MCP HTKK", "Langfuse Gateway", "Hard Spend Cap"],
+    tags: ["DeepSeek Harness Core", "2-Way RAM PII Vault", "Local OCR", "Langfuse Skills & Gateway", "Remote MCP", "Office & BI MCP", "MCP HTKK"],
     statusNote: {
       vi: "Mã nguồn nội bộ (closed-source) — sẵn sàng gửi video giới thiệu hoặc demo trực tiếp khi trao đổi.",
       en: "Private/closed-source build — walkthrough video or live demo available on request.",
